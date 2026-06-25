@@ -1,5 +1,6 @@
 package com.abc.demo.DoctorApp.ENTITY;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,7 +9,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -27,14 +27,13 @@ public class DoctorEntity {
     @Max(value = 60, message = "maximum age is up to 60 years")
     private int doctorAge;
 
-    private String Username;
-
     @NotBlank
     private String doctorSpeciality;
 
     @Min(value = 1000, message = "Salary must be greater than 1000")
     private int doctorSalary;
 
+    @Column(name = "hospital_id")
     private int hospitalID;
 
     public DoctorEntity(
